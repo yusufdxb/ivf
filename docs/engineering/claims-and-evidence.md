@@ -9,7 +9,7 @@ as documented in `docs/reproduction/independent-rc1-reproduction.md`.
 
 | Claim | Evidence | Supported scope | Known limitation | Reproduction command |
 |---|---|---|---|---|
-| IVF installs and executes without a simulator | clean wheel installation and RC CPU transcript | Python 3.12 on the recorded Linux host | Python 3.10 and 3.11 are CI targets but were not locally re-executed for this RC closure | `env -u PYTHONPATH uv run pytest` |
+| IVF installs and executes without a simulator | clean wheel installation and RC CPU transcript | Python 3.12 on the recorded Linux host | Python 3.10 and 3.11 are CI targets; the local RC closure run used Python 3.12 | `env -u PYTHONPATH uv run pytest` |
 | Every shipped acceptance tolerance has machine-verifiable provenance | `validation/provenance/tolerances.yaml` and drift tests | shipped example manifests | engineering budgets remain workload-specific judgement | `env -u PYTHONPATH uv run pytest tests/test_tolerance_provenance.py` |
 | Strict v1 bundles reject incomplete, inconsistent or tampered capture evidence | bundle contract tests and sealed real captures | `trajectory_bundle/v1` | does not prove a simulator produced physically correct data | `env -u PYTHONPATH uv run pytest tests/test_bundle_v1.py` |
 | The synthetic reset fixture is detected and localized | failing synthetic evidence bundle | declared damped-pendulum workload and seeds | explicit generation fixture, not simulator evidence | `env -u PYTHONPATH uv run ivf validate validation/examples/synthetic_fault.yaml` |
