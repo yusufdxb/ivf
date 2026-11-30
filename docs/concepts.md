@@ -52,7 +52,7 @@ number. So the schema demands them, and the report prints the rationale next to 
 criterion that failed. The person reading your regression is then arguing with your
 reasoning rather than guessing at it.
 
-The `kind` field is the honesty marker. An `engineering` tolerance is a judgement about a
+The `kind` field is the provenance marker. An `engineering` tolerance is a judgement about a
 workload, and it is never presented as a physical claim.
 
 ## Why the aggregation rule is explicit
@@ -96,7 +96,7 @@ detection claims are decoration.
 produces a detectability matrix: per fault, whether detection was expected, which layer
 caught it, the measured detection rate over several seeds, and the false-positive result
 from the negative control. Rows that declare a fault *undetectable* are asserted to not
-fire, which is what keeps an honest limitation from quietly becoming a detection claim.
+fire, which is what keeps a stated limitation from quietly becoming a detection claim.
 
 The matrix's own limitation is stated in its header: the taxonomy is author-generated, so
 a perfect matrix establishes that IVF catches the faults its authors enumerated, not that

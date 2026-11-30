@@ -1,7 +1,7 @@
 # Claims and evidence
 
 This table is the public proof boundary for v0.1.0-rc1. A command returning a typed
-non-pass verdict is evidence that the validator completed honestly, not evidence that the
+non-pass verdict is evidence that the validator completed, not evidence that the
 subjects agreed.
 
 Simulator commands require `ISAACLAB_PYTHON` to name the supported Isaac Lab interpreter,
