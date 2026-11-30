@@ -73,7 +73,7 @@ where the oracle must decline to answer.
 
 ## Adding a fault class
 
-Add a `FaultSpec` to `ivf.faults.TAXONOMY` with an honest `expected_detectable`, a
+Add a `FaultSpec` to `ivf.faults.TAXONOMY` with an accurate `expected_detectable`, a
 `minimum_severity`, and `limitations` when it is not universally detectable. Implement it
 on the `generation` or `trace` surface, then run:
 

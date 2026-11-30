@@ -36,7 +36,7 @@
 - **none** (min severity: n/a): Any detection here is a false positive and fails calibration.
 - **ignored_reset_velocity** (min severity: initial velocity >= 0.05 rad/s against a 2e-3 rad tolerance): Undetectable when the declared initial velocity is already zero.
 - **wrong_env_origin** (min severity: offset >= tolerance value): A per-env constant offset is indistinguishable from a genuine frame change without an explicit frame declaration; classification, not detection, is the weak part.
-- **quaternion_ordering** (min severity: any non-identity rotation): Only applies to signals of last-dimension 4; a pure-identity trajectory is invariant under the swap and is honestly undetectable.
+- **quaternion_ordering** (min severity: any non-identity rotation): Only applies to signals of last-dimension 4; a pure-identity trajectory is invariant under the swap and is undetectable.
 - **dropped_action** (min severity: drive amplitude >= 0.5 with a 2e-3 rad tolerance): Undetectable in a passive scenario, where there is no action to drop.
 - **shifted_action_timing** (min severity: drive amplitude >= 1.7 on the calibration workload, measured: at amplitude 1.5 a one-step shift produces 1.78e-3 rad of second-largest error against a 2e-3 rad budget and is NOT detected; the crossing is near amplitude 1.68): Undetectable for a constant action stream, and undetectable for a slowly varying one: the signal is the action's slope times one step, so a low-frequency or low-amplitude command hides a one-step delay below any operationally sane budget. This limit was measured, not assumed.
 - **stale_sensor_state** (min severity: hold length >= 5 steps on a moving signal): Undetectable on a signal that is genuinely constant over the window.

@@ -9,9 +9,7 @@ has not been moved.
 ## What changed since RC1
 
 An independent audit of RC1 returned "keep as rc1" with six load-bearing findings. All six
-were reproduced against the tag and closed. See
-[../audits/v0.1.0-rc1-remediation.md](../audits/v0.1.0-rc1-remediation.md) for the exact
-command that reproduced each one.
+were reproduced against the tag and closed.
 
 | Finding | Status |
 |---|---|

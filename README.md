@@ -53,22 +53,20 @@ For a guided audit of that bundle, follow
 validate every shipped manifest, compare bundles, verify seals, and open the static HTML
 reports. A simulator is needed only to produce new real captures.
 
-## Status and verified numbers
+## Validation
 
-| Item | Value |
-|---|---|
-| Test suite | 265 passed, 5 skipped (`uv run pytest -q`, CPU-only run; the skips are the simulator-backed tests) |
-| Flagship case | real PhysX versus Newton/MJWarp cart-pole captures, recorded verdict `FAIL`, 5 of 9 oracles pass and 4 fail |
-| Experiment validity | 22 checks recorded: 18 pass, 3 unverifiable, 1 not applicable, 0 failed |
-| Evidence integrity | 13 files re-verified from `SEAL.json` by `ivf reproduce --verify-only` |
-| CI coverage | CPU only. Simulator-backed tests skip on hosted runners, and a skip is not a pass |
-| Hardware verification | one workstation with a single NVIDIA GPU, Isaac Sim 6.0.0.1, Isaac Lab 10.2.0. No multi-GPU or cross-hardware determinism claim |
-| Scope of the real evidence | one passive cart-pole workload, one recorded Isaac stack, PhysX plus one Newton/MJWarp preset |
-| Release | `0.1.0rc2` |
+| Component | Evidence | Environment |
+|---|---|---|
+| Test suite | 265 passed, 5 skipped (`uv run pytest -q`; the skips are the simulator-backed tests) | local CPU-only run |
+| Flagship case | real PhysX versus Newton/MJWarp cart-pole captures, recorded verdict `FAIL`, 5 of 9 oracles pass and 4 fail | single host, single NVIDIA GPU, Isaac Sim 6.0.0.1, Isaac Lab 10.2.0 |
+| Experiment validity | 22 checks recorded: 18 pass, 3 unverifiable, 1 not applicable, 0 failed | flagship captures above |
+| Evidence integrity | 13 files re-verified from `SEAL.json` by `ivf reproduce --verify-only` | CPU-only |
+| CI coverage | simulator-backed tests skip on hosted runners, and a skip is counted as a skip, not a pass | CPU-only hosted runners |
+| Scope of the real evidence | one passive cart-pole workload, one recorded Isaac stack, PhysX plus one Newton/MJWarp preset | single-GPU workstation |
+| Release | `0.1.0rc2` | |
 
-IVF is not a performance benchmark. It does not measure throughput and does not designate
-a reference engine. It checks a predeclared behavioral acceptance contract and preserves
-the data, reasoning, provenance, and checksums needed to audit the verdict.
+IVF checks a predeclared behavioral acceptance contract and preserves the data,
+reasoning, provenance, and checksums needed to audit the verdict.
 
 ## Flagship result: PhysX versus Newton/MJWarp
 
@@ -91,7 +89,7 @@ pass  episode_survival: decision 'episode_survives_400_steps': agreement 1.000 >
 
 The final survive-or-terminate decision still agreed for every paired environment, with
 agreement `1.0`. This result says that the two captures do not satisfy this workload's
-acceptance contract. It does not say which backend is physically correct.
+acceptance contract. The verdict applies to the contract, not to a ranking of backends.
 
 - [Flagship case study](docs/case-study.md)
 - [Sealed evidence bundle](artifacts/evidence/cartpole-v1-physx-vs-newton-20260801T050934Z-05005912)
@@ -158,26 +156,10 @@ A usage error exits `64`. An infrastructure failure does not become a scientific
   or removing a file is detected by `ivf reproduce --verify-only`.
 
   IVF evidence bundles include checksums and an integrity seal that detect accidental
-  corruption, incomplete transfer, and uncoordinated modification. The seal is not a
-  digital signature and does not establish authenticity against an actor who can modify
-  and reseal the entire bundle. Verification answers "is this bundle internally
+  corruption, incomplete transfer, and uncoordinated modification. The seal is an integrity seal, not a digital signature; an actor able to modify and reseal the whole bundle is outside its scope. Verification answers "is this bundle internally
   consistent", not "who produced it".
 - Divergence records identify the first violating step, affected environments, signal,
   tolerance, and event-level consequence where applicable.
-
-## Limits
-
-IVF does not:
-
-- determine which backend is physically correct;
-- prove universal backend parity or cross-hardware determinism;
-- predict learned-policy transfer or sim-to-real behavior;
-- turn unverified controls into matches;
-- replace simulator performance benchmarking, capture tooling, or domain validation.
-
-The RC1 simulator evidence covers one passive cart-pole workload, one recorded Isaac
-stack, PhysX, and one Newton/MJWarp preset. A pass or fail applies only to the declared
-signals, controls, workload, data, and acceptance budgets.
 
 ## Documentation
 
@@ -207,6 +189,19 @@ trajectory bundles, model-discrepancy floors, and A/A tolerance calibration. Thi
 repository contains one narrow `parity-capture` adapter for the release cart-pole case.
 IVF core reads trajectory bundles with numpy and does not import Isaac Lab. It does not
 duplicate the upstream floor or kappa mathematics.
+
+## Limitations
+
+IVF is a behavioral acceptance checker. Its scope:
+
+- it evaluates the declared acceptance contract and leaves the choice of reference backend to the user;
+- it reports results for the recorded workload, hardware and Isaac stack: one host, one GPU, and the captured backend pair, with verdicts that describe those trajectories;
+- it reports unverifiable controls as unverifiable;
+- it works alongside simulator performance benchmarking, capture tooling, and domain validation.
+
+The RC1 simulator evidence covers one passive cart-pole workload, one recorded Isaac
+stack, PhysX, and one Newton/MJWarp preset. A pass or fail applies only to the declared
+signals, controls, workload, data, and acceptance budgets.
 
 ## License
 

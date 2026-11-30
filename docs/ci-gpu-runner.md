@@ -93,7 +93,7 @@ env -u PYTHONPATH \
                 tests/test_simulator_newton_end_to_end.py -v
 ```
 
-Drop `IVF_REQUIRE_SIMULATOR` and the same command degrades to honest skips on a machine
+Drop `IVF_REQUIRE_SIMULATOR` and the same command degrades to reported skips on a machine
 without the runtime.
 
 ## Why the job never runs from a pull request
