@@ -80,7 +80,7 @@ checks with zero failed, three unverifiable controls, numerical tables, and dive
 
 The recorded supported runtime is Isaac Sim 6.0.0.1 with Isaac Lab 10.2.0. The verified
 packages include Isaac Lab PhysX 2.8.1, Isaac Lab Newton 1.7.0, Newton 1.4.0.dev0,
-PyTorch 2.11.0+cu128, and the Newton MJWarp preset. Validated versions are those listed above.
+PyTorch 2.11.0+cu128, and the Newton MJWarp preset. Only the versions listed above were tested.
 
 Set the Isaac Lab interpreter explicitly. Do not source a workspace that injects another
 Python installation. Every command removes `PYTHONPATH` to prevent ROS or host packages

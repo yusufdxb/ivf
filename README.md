@@ -57,8 +57,8 @@ reports. A simulator is needed only to produce new real captures.
 
 | Component | Evidence | Environment |
 |---|---|---|
-| Test suite | 265 passed, 5 skipped (`uv run pytest -q`; the skips are the simulator-backed tests) | CPU-only run, CI on hosted runners |
-| Flagship case | real PhysX versus Newton/MJWarp cart-pole captures, recorded verdict `FAIL`, 5 of 9 oracles pass and 4 fail | one workstation with a single NVIDIA GPU, Isaac Sim 6.0.0.1, Isaac Lab 10.2.0 |
+| Test suite | 265 passed, 5 skipped (`uv run pytest -q`; the skips are the simulator-backed tests) | local CPU-only run |
+| Flagship case | real PhysX versus Newton/MJWarp cart-pole captures, recorded verdict `FAIL`, 5 of 9 oracles pass and 4 fail | single host, single NVIDIA GPU, Isaac Sim 6.0.0.1, Isaac Lab 10.2.0 |
 | Experiment validity | 22 checks recorded: 18 pass, 3 unverifiable, 1 not applicable, 0 failed | flagship captures above |
 | Evidence integrity | 13 files re-verified from `SEAL.json` by `ivf reproduce --verify-only` | CPU-only |
 | CI coverage | simulator-backed tests skip on hosted runners, and a skip is counted as a skip, not a pass | CPU-only hosted runners |
@@ -156,8 +156,7 @@ A usage error exits `64`. An infrastructure failure does not become a scientific
   or removing a file is detected by `ivf reproduce --verify-only`.
 
   IVF evidence bundles include checksums and an integrity seal that detect accidental
-  corruption, incomplete transfer, and uncoordinated modification. The seal detects tampering short of a full reseal; it is a consistency
-  check rather than a digital signature. Verification answers "is this bundle internally
+  corruption, incomplete transfer, and uncoordinated modification. The seal is an integrity seal, not a digital signature; an actor able to modify and reseal the whole bundle is outside its scope. Verification answers "is this bundle internally
   consistent", not "who produced it".
 - Divergence records identify the first violating step, affected environments, signal,
   tolerance, and event-level consequence where applicable.
@@ -196,7 +195,7 @@ duplicate the upstream floor or kappa mathematics.
 IVF is a behavioral acceptance checker. Its scope:
 
 - it evaluates the declared acceptance contract and leaves the choice of reference backend to the user;
-- it reports results for the recorded workload, hardware and Isaac stack;
+- it reports results for the recorded workload, hardware and Isaac stack: one host, one GPU, and the captured backend pair, with verdicts that describe those trajectories;
 - it reports unverifiable controls as unverifiable;
 - it works alongside simulator performance benchmarking, capture tooling, and domain validation.
 
