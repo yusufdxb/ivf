@@ -78,7 +78,7 @@ post-RC1 commits contain capture-handoff hardening and a GPU CI gate. Checked di
   unfixed there.
 
 Every audit finding was therefore reproduced against public RC1 and fixed from scratch on
-this branch, not inherited. See [../audits/v0.1.0-rc1-remediation.md](../audits/v0.1.0-rc1-remediation.md).
+this branch, not inherited.
 
 ## Capture environment
 

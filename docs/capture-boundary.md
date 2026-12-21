@@ -108,7 +108,7 @@ The marker means the write was finalized, not that simulation succeeded.
 `capture_contract.run_status` and `COMPLETE.run_status` agree:
 
 * `completed`: `captured_steps == declared_steps`, with no error block;
-* `partial`: `captured_steps < declared_steps`, declared honestly;
+* `partial`: `captured_steps < declared_steps`;
 * `failed`: zero or more steps, plus `error.type`, `error.message`, and
   `error.failed_step`.
 

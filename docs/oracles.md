@@ -2,7 +2,7 @@
 
 An oracle answers one question about one pair of subjects. It never decides the run
 verdict; the runner does that by rolling outcomes up under the manifest's policy. That
-split is what lets an oracle honestly return "I cannot tell" instead of guessing.
+split is what lets an oracle return "I cannot tell" instead of guessing.
 
 ## Shipped oracles
 
