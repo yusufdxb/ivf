@@ -36,19 +36,19 @@ obvious at a glance when two runs came from the same declared experiment.
   "reason_codes": ["IVF-ORACLE-NON_EQUIVALENT"],
   "run_id": "synthetic-reset-velocity-defect-20260810T172728Z-b86d9cd9",
   "experiment": "synthetic-reset-velocity-defect",
-  "manifest_digest_sha256": "903ee8a400c03f5ebe90ca02605e208057534198b99a7185175e9ccc00b0232e",
-  "ivf_version": "0.1.0rc1",
+  "manifest_digest_sha256": "b86d9cd92416ea2db567faf7fa4705c9664ad179bc5595adf0af25a7e5316cb4",
+  "ivf_version": "0.1.0rc2",
   "evidence_schema_version": "ivf.evidence/v1",
-  "created_utc": "2026-08-01T05:09:34.972343+00:00",
-  "wall_time_s": 0.0367,
+  "created_utc": "2026-08-10T17:27:28.745182+00:00",
+  "wall_time_s": 0.0213,
   "alpha": 0.05,
   "seed": 0,
   "error": null,
-  "counts": {"pass": 5, "fail": 3, "inconclusive": 0, "unsupported": 0, "skipped": 0}
+  "counts": {"fail": 3, "inconclusive": 0, "pass": 5, "skipped": 0, "unsupported": 0}
 }
 ```
 
-`error` is non-null only for `ERROR` runs, and carries the traceback.
+The example omits the `description` field. `error` is non-null only for `ERROR` runs, and carries the traceback.
 
 ## `validity.json`
 

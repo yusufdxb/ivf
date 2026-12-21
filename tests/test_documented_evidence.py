@@ -38,3 +38,14 @@ def test_documented_validity_check_count_matches_the_flagship_record() -> None:
     for name in ("README.md", "docs/case-study.md", "docs/review-in-five-minutes.md"):
         counts = re.findall(r"\b(\d+) checks\b", (ROOT / name).read_text())
         assert counts and set(counts) == {expected}, name
+
+
+def test_verdict_example_matches_the_shipped_record() -> None:
+    schema = (ROOT / "docs/evidence-schema.md").read_text()
+    section = schema.split("## `verdict.json`", 1)[1]
+    example = json.loads(section.split("```json", 1)[1].split("```", 1)[0])
+    shipped = json.loads(
+        (ROOT / "validation/evidence" / example["run_id"] / "verdict.json").read_text()
+    )
+    shipped.pop("description")
+    assert example == shipped
