@@ -26,7 +26,7 @@ It requires finite state and unit quaternions, bounded pole-angle and pole-rate 
 bounded termination timing, paired survive-or-terminate agreement, mean-angle
 equivalence, and identical replayed actions.
 
-Before the oracles could decide a verdict, the validity record evaluated 22 checks.
+Before the oracles could decide a verdict, the validity record evaluated 40 checks.
 No validity check failed. Three controls remained explicitly unverifiable.
 
 ## 3. Verified controls

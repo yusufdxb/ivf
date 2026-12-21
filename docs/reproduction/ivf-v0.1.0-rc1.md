@@ -1,5 +1,9 @@
 # IVF v0.1.0rc1 reproduction record
 
+> This document describes the `v0.1.0-rc1` tag. Every run id, capture digest and check
+> count below refers to the files at that tag. The evidence bundles on `main` were
+> regenerated on 2026-08-10 from public commit `83f7633` and have different run ids.
+
 Recorded on 2026-08-01. This record was assembled from command output, including
 non-zero expected verdict exits. The implementation and evidence candidate reproduced in
 the clean run was:
@@ -60,7 +64,7 @@ seal was changed during publication sanitation. The machine-readable comparison 
 - `PYTHONPATH`: removed for every command
 - `PYTHONHASHSEED`: 0 for execution checks
 - hardware label in shareable evidence: `NVIDIA Blackwell consumer GPU`
-- driver label: redacted
+- driver label: 570.211.01
 - installation: wheel, non-editable; import resolved from the clean virtual
   environment's `site-packages`
 
@@ -183,9 +187,9 @@ Runtime observed from the real command output and installed metadata:
 | Newton | 1.4.0.dev0 |
 | Kit | 110.1.1+production.305458.6312fa25.gl |
 | PyTorch | 2.11.0+cu128 |
-| CUDA | PyTorch 12.8; Warp toolkit 12.9 with a compatible driver API |
+| CUDA | PyTorch 12.8; Warp toolkit 12.9 with driver API 12.8 |
 | Warp | 1.15.0.dev20260626 |
-| driver | redacted for publication |
+| driver | 570.211.01 |
 | GPU reported by runtime | NVIDIA Blackwell consumer GPU |
 | Newton preset | `NewtonCfg(solver_cfg=MJWarpSolverCfg())` |
 
@@ -194,7 +198,7 @@ Exact capture command:
 ```bash
 env -u PYTHONPATH OMNI_KIT_ACCEPT_EULA=YES \
   IVF_HARDWARE_LABEL='NVIDIA Blackwell consumer GPU' \
-  IVF_DRIVER_LABEL='redacted' \
+  IVF_DRIVER_LABEL='570.211.01' \
   <isaac-lab-python> -m parity_capture.cli \
   validation/capture/cartpole_newton.yaml \
   --output artifacts/cartpole-newton-baseline

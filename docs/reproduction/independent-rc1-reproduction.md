@@ -1,5 +1,9 @@
 # Independent v0.1.0-rc1 reproduction
 
+> This document describes the `v0.1.0-rc1` tag. Every run id, capture digest and check
+> count below refers to the files at that tag. The evidence bundles on `main` were
+> regenerated on 2026-08-10 from public commit `83f7633` and have different run ids.
+
 This guide assumes Linux, Git, Python 3.12, UV, and no existing IVF checkout. The CPU
 track is required for independent review. The simulator track is optional and requires a
 supported NVIDIA GPU and Isaac installation.
@@ -50,8 +54,8 @@ configured. Record every skip and its reported reason.
 ```bash
 env -u PYTHONPATH .venv-review/bin/ivf doctor
 env -u PYTHONPATH .venv-review/bin/ivf validate validation/examples/synthetic_fixed.yaml
-env -u PYTHONPATH .venv-review/bin/ivf reproduce artifacts/evidence/cartpole-v1-physx-vs-newton-20260810T172728Z-f190cf5b --verify-only
-env -u PYTHONPATH .venv-review/bin/ivf report artifacts/evidence/cartpole-v1-physx-vs-newton-20260810T172728Z-f190cf5b --print-verdict
+env -u PYTHONPATH .venv-review/bin/ivf reproduce artifacts/evidence/cartpole-v1-physx-vs-newton-20260801T050934Z-05005912 --verify-only
+env -u PYTHONPATH .venv-review/bin/ivf report artifacts/evidence/cartpole-v1-physx-vs-newton-20260801T050934Z-05005912 --print-verdict
 ```
 
 Expected results are synthetic `PASS`, flagship integrity `ok`, and recorded flagship
@@ -72,7 +76,7 @@ python3 -m http.server 8000
 ```
 
 Open
-`http://127.0.0.1:8000/artifacts/evidence/cartpole-v1-physx-vs-newton-20260810T172728Z-f190cf5b/report.html`
+`http://127.0.0.1:8000/artifacts/evidence/cartpole-v1-physx-vs-newton-20260801T050934Z-05005912/report.html`
 and then stop the server with Ctrl-C. Confirm the typed verdict, reason codes, 22 validity
 checks with zero failed, three unverifiable controls, numerical tables, and divergence plots.
 
@@ -142,7 +146,7 @@ it with a mock result.
 ### Validate the shipped cross-backend evidence
 
 ```bash
-env -u PYTHONPATH .venv-review/bin/ivf reproduce artifacts/evidence/cartpole-v1-physx-vs-newton-20260810T172728Z-f190cf5b --verify-only
+env -u PYTHONPATH .venv-review/bin/ivf reproduce artifacts/evidence/cartpole-v1-physx-vs-newton-20260801T050934Z-05005912 --verify-only
 env -u PYTHONPATH .venv-review/bin/ivf validate validation/examples/cartpole_physx_vs_newton_v1.yaml
 ```
 

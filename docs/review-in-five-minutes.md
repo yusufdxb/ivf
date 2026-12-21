@@ -20,11 +20,11 @@ differences, unverifiable controls, signals, units, and decision thresholds.
 
 ```bash
 sed -n '1,220p' artifacts/evidence/cartpole-v1-physx-vs-newton-20260810T172728Z-f190cf5b/verdict.json
-sed -n '1,260p' artifacts/evidence/cartpole-v1-physx-vs-newton-20260810T172728Z-f190cf5b/validity.json
+cat artifacts/evidence/cartpole-v1-physx-vs-newton-20260810T172728Z-f190cf5b/validity.json
 ```
 
 Look for `FAIL` and the two reason codes in `verdict.json`. In `validity.json`, look for
-22 checks, no failed checks, and three explicitly unverifiable controls.
+40 checks, no failed checks, and three explicitly unverifiable controls.
 
 ## 3. Verify every evidence file
 

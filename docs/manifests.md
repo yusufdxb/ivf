@@ -34,12 +34,12 @@ subjects:
     kind: parity_bundle
     label: PhysX                      # shown in the report
     path: artifacts/cartpole-physx-baseline
-    bundle_sha256: 0947a726333914db45727c138f17152995aec5bda3c6d862e1501e4f7e4a0794
+    bundle_sha256: 7149a5e77a32d12b01d1d859c22a6c6f9cefba9cf9e6374f20670ce4a4dd40bf
   candidate:
     kind: parity_bundle
     label: Newton / MJWarp
     path: artifacts/cartpole-newton-baseline
-    bundle_sha256: 86ac7101ce268106b963a45301559476184a6085a0e3439cba7b4d59b2744565
+    bundle_sha256: d88c6a9f37d3dc40eca564a2f62eb5321242553a12200228f9924cb6dd7ad3d3
 ```
 
 | `kind` | Parameters | Needs |

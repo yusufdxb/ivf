@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+
+- Recaptured the five cart-pole bundles and resealed the seven evidence bundles from
+  public commit `83f7633`. Trajectories, oracle outputs, divergence records, verdicts and
+  reason codes are unchanged from `v0.1.0-rc1`. The bundles now record source commits,
+  asset URI and timing semantics, and each validity record holds more checks. The driver
+  version is redacted in the regenerated evidence.
+
 ## 0.1.0rc1
 
 First release candidate of the Isaac Validation Framework.

@@ -57,9 +57,9 @@ reports. A simulator is needed only to produce new real captures.
 
 | Component | Evidence | Environment |
 |---|---|---|
-| Test suite | 265 passed, 5 skipped (`uv run pytest -q`; the skips are the simulator-backed tests) | local CPU-only run |
+| Test suite | 268 passed, 5 skipped (`uv run pytest -q`; the skips are the simulator-backed tests) | local CPU-only run |
 | Flagship case | real PhysX versus Newton/MJWarp cart-pole captures, recorded verdict `FAIL`, 5 of 9 oracles pass and 4 fail | single host, single NVIDIA GPU, Isaac Sim 6.0.0.1, Isaac Lab 10.2.0 |
-| Experiment validity | 22 checks recorded: 18 pass, 3 unverifiable, 1 not applicable, 0 failed | flagship captures above |
+| Experiment validity | 40 checks recorded: 36 pass, 3 unverifiable, 1 not applicable, 0 failed | flagship captures above |
 | Evidence integrity | 13 files re-verified from `SEAL.json` by `ivf reproduce --verify-only` | CPU-only |
 | CI coverage | simulator-backed tests skip on hosted runners, and a skip is counted as a skip, not a pass | CPU-only hosted runners |
 | Scope of the real evidence | one passive cart-pole workload, one recorded Isaac stack, PhysX plus one Newton/MJWarp preset | single-GPU workstation |
@@ -71,7 +71,7 @@ reasoning, provenance, and checksums needed to audit the verdict.
 ## Flagship result: PhysX versus Newton/MJWarp
 
 The release case compares real PhysX and Newton/MJWarp cart-pole captures through the
-same strict bundle and oracle path. Its validity record contains 22 checks, zero failed
+same strict bundle and oracle path. Its validity record contains 40 checks, zero failed
 checks, and three controls explicitly left unverifiable. It verified the action sequence, frequency, task
 identity, reset semantics, coordinate and quaternion conventions, and other declared
 controls. Backend solver settings were recorded and allowed to differ.
