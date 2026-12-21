@@ -11,8 +11,9 @@
   record holds more checks. Some of the added checks are controls that the inputs cannot
   verify: unverifiable counts rose from 0 to 14 in the two synthetic records and from 9 to
   19 in the passive cross-backend record. They are reported as `unverifiable`, not as passes.
-- The recorded Isaac Lab commit `290149083ec5` is a local checkout state that is not in the
-  public Isaac Lab repository. It identifies the capture environment but cannot be fetched.
+- The recorded Isaac Lab commit `290149083ec5` is an unpublished local branch. The core,
+  asset, PhysX and Newton packages in it are identical to public commit `7f7c6148a06a`; see
+  `docs/compatibility.md`.
 - The driver version is redacted in the regenerated evidence.
 
 ## 0.1.0rc1
