@@ -1,5 +1,9 @@
 # Independent v0.1.0-rc1 reproduction
 
+> This document describes the `v0.1.0-rc1` tag. Every run id, capture digest and check
+> count below refers to the files at that tag. The evidence bundles on `main` were
+> regenerated on 2026-08-10 from public commit `83f7633` and have different run ids.
+
 This guide assumes Linux, Git, Python 3.12, UV, and no existing IVF checkout. The CPU
 track is required for independent review. The simulator track is optional and requires a
 supported NVIDIA GPU and Isaac installation.

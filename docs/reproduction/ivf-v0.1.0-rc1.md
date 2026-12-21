@@ -1,5 +1,9 @@
 # IVF v0.1.0rc1 reproduction record
 
+> This document describes the `v0.1.0-rc1` tag. Every run id, capture digest and check
+> count below refers to the files at that tag. The evidence bundles on `main` were
+> regenerated on 2026-08-10 from public commit `83f7633` and have different run ids.
+
 Recorded on 2026-08-01. This record was assembled from command output, including
 non-zero expected verdict exits. The implementation and evidence candidate reproduced in
 the clean run was:

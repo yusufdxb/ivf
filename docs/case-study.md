@@ -26,7 +26,7 @@ It requires finite state and unit quaternions, bounded pole-angle and pole-rate 
 bounded termination timing, paired survive-or-terminate agreement, mean-angle
 equivalence, and identical replayed actions.
 
-Before the oracles could decide a verdict, the validity record evaluated 22 checks.
+Before the oracles could decide a verdict, the validity record evaluated 40 checks.
 No validity check failed. Three controls remained explicitly unverifiable.
 
 ## 3. Verified controls
@@ -108,15 +108,15 @@ comparison.
 
 ## 9. Evidence and reproduction commands
 
-- [Sealed evidence bundle](../artifacts/evidence/cartpole-v1-physx-vs-newton-20260801T050934Z-05005912)
-- [Static HTML report](../artifacts/evidence/cartpole-v1-physx-vs-newton-20260801T050934Z-05005912/report.html)
+- [Sealed evidence bundle](../artifacts/evidence/cartpole-v1-physx-vs-newton-20260810T172728Z-f190cf5b)
+- [Static HTML report](../artifacts/evidence/cartpole-v1-physx-vs-newton-20260810T172728Z-f190cf5b/report.html)
 - [PhysX capture](../artifacts/cartpole-physx-baseline)
 - [Newton/MJWarp capture](../artifacts/cartpole-newton-baseline)
 
 ```bash
 uv sync --frozen
-uv run ivf reproduce artifacts/evidence/cartpole-v1-physx-vs-newton-20260801T050934Z-05005912 --verify-only
-uv run ivf report artifacts/evidence/cartpole-v1-physx-vs-newton-20260801T050934Z-05005912 --print-verdict
+uv run ivf reproduce artifacts/evidence/cartpole-v1-physx-vs-newton-20260810T172728Z-f190cf5b --verify-only
+uv run ivf report artifacts/evidence/cartpole-v1-physx-vs-newton-20260810T172728Z-f190cf5b --print-verdict
 uv run ivf validate validation/examples/cartpole_physx_vs_newton_v1.yaml
 ```
 

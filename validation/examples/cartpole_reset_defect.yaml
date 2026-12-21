@@ -14,12 +14,12 @@ subjects:
     kind: parity_bundle
     label: PhysX reference capture
     path: artifacts/cartpole-physx-baseline
-    bundle_sha256: 0947a726333914db45727c138f17152995aec5bda3c6d862e1501e4f7e4a0794
+    bundle_sha256: 7149a5e77a32d12b01d1d859c22a6c6f9cefba9cf9e6374f20670ce4a4dd40bf
   candidate:
     kind: parity_bundle
     label: PhysX capture with a test-only reset defect
     path: artifacts/cartpole-physx-reset-defect
-    bundle_sha256: 3452705e34b358582227a8fe4a9cfd9f040e5f6ed8bf6e8dda983673c4b76fea
+    bundle_sha256: 043e3e30c9017d7856639bdb966053f505308d76fed55a5055b35cf04bf4f8c3
 
 workload:
   task: cartpole_passive
